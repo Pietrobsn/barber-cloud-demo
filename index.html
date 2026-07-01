@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Barber Cloud Demo — painel demonstrativo de gestao para barbearias.">
+  <meta name="theme-color" content="#173f37">
+  <title>Barber Cloud Demo</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="demo-ribbon" role="status">
+    <span class="demo-ribbon__dot" aria-hidden="true"></span>
+    Ambiente demonstrativo — dados ficticios salvos somente neste navegador
+  </div>
+
+  <main id="loginView" class="login-layout">
+    <section class="login-story" aria-labelledby="brandTitle">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">BC</span>
+        <span>Barber Cloud</span>
+      </div>
+
+      <div class="story-copy">
+        <p class="eyebrow">Operacao em um so lugar</p>
+        <h1 id="brandTitle">A rotina da barbearia, <em>bem aparada.</em></h1>
+        <p>Uma demonstracao navegavel de agenda, clientes, servicos e indicadores — sem infraestrutura externa e sem dados reais.</p>
+      </div>
+
+      <div class="story-proof" aria-label="Recursos da demonstracao">
+        <div><strong>100%</strong><span>local</span></div>
+        <div><strong>0</strong><span>dados reais</span></div>
+        <div><strong>4</strong><span>fluxos principais</span></div>
+      </div>
+    </section>
+
+    <section class="login-panel" aria-labelledby="loginTitle">
+      <div class="login-card">
+        <span class="mode-pill">Portfolio demo</span>
+        <h2 id="loginTitle">Entre no painel</h2>
+        <p class="muted">As credenciais ja estao preenchidas para facilitar a avaliacao.</p>
+
+        <form id="loginForm" class="form-stack">
+          <label>
+            <span>Login demonstrativo</span>
+            <input id="loginInput" name="login" type="email" autocomplete="username" value="demo@barbercloud.local" required>
+          </label>
+          <label>
+            <span>Senha demonstrativa</span>
+            <input id="passcodeInput" name="passcode" type="password" autocomplete="current-password" value="Demo@123" required>
+          </label>
+          <p id="loginError" class="form-error" role="alert" hidden>Credenciais incorretas. Use o acesso demonstrativo exibido acima.</p>
+          <button class="button button--primary button--wide" type="submit">
+            Acessar a demonstracao <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div class="privacy-note">
+          <span aria-hidden="true">◇</span>
+          <p>Nenhuma informacao e enviada para servidores. Esta autenticacao existe somente para demonstrar o fluxo da interface.</p>
+        </div>
+      </div>
+      <p class="official-note">A versao oficial e comercial do Barber Cloud e privada.</p>
+    </section>
+  </main>
+
+  <div id="appView" class="app-layout" hidden>
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <span class="brand-mark brand-mark--small" aria-hidden="true">BC</span>
+        <div><strong>Barber Cloud</strong><small>Demo publica</small></div>
+      </div>
+
+      <nav class="primary-nav" aria-label="Navegacao principal">
+        <button class="nav-item is-active" type="button" data-view="dashboard">
+          <span aria-hidden="true">⌂</span><span>Visao geral</span>
+        </button>
+        <button class="nav-item" type="button" data-view="appointments">
+          <span aria-hidden="true">□</span><span>Agendamentos</span>
+        </button>
+        <button class="nav-item" type="button" data-view="clients">
+          <span aria-hidden="true">○</span><span>Clientes</span>
+        </button>
+        <button class="nav-item" type="button" data-view="services">
+          <span aria-hidden="true">✦</span><span>Servicos</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__foot">
+        <div class="mini-profile">
+          <span class="avatar">GD</span>
+          <div><strong>Gestor Demo</strong><small>Administrador</small></div>
+        </div>
+        <button id="logoutButton" class="icon-button" type="button" title="Sair da demonstracao" aria-label="Sair da demonstracao">↗</button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Painel administrativo</p>
+          <h1 id="pageTitle">Visao geral</h1>
+        </div>
+        <div class="topbar__actions">
+          <span class="live-chip"><i aria-hidden="true"></i> Demo local</span>
+          <button id="resetButton" class="button button--quiet" type="button">Restaurar demo</button>
+          <button id="primaryAction" class="button button--primary" type="button">Novo agendamento</button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section id="dashboardView" class="view-panel" data-panel="dashboard">
+          <div class="welcome-row">
+            <div>
+              <p id="todayLabel" class="date-label"></p>
+              <h2>Bom trabalho, Gestor Demo.</h2>
+              <p class="muted">Aqui esta o recorte da operacao simulada de hoje.</p>
+            </div>
+            <div class="open-status"><span aria-hidden="true">✦</span><div><small>Status da unidade</small><strong>Agenda aberta</strong></div></div>
+          </div>
+
+          <div id="metricGrid" class="metric-grid" aria-label="Indicadores da demonstracao"></div>
+
+          <div class="dashboard-grid">
+            <article class="surface schedule-surface">
+              <div class="section-head">
+                <div><p class="eyebrow">Ritmo do dia</p><h3>Proximos horarios</h3></div>
+                <button class="text-button" type="button" data-view-link="appointments">Ver agenda completa →</button>
+              </div>
+              <div id="todaySchedule" class="timeline"></div>
+            </article>
+
+            <article class="surface occupancy-surface">
+              <div class="section-head">
+                <div><p class="eyebrow">Ultimos 7 dias</p><h3>Ocupacao semanal</h3></div>
+                <span class="metric-delta">+12% demo</span>
+              </div>
+              <div id="occupancyChart" class="bar-chart" aria-label="Grafico demonstrativo de ocupacao semanal"></div>
+              <div class="chart-legend"><span><i class="legend-dot"></i> Horarios ocupados</span><strong id="weekTotal"></strong></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="appointmentsView" class="view-panel" data-panel="appointments" hidden>
+          <div class="section-intro">
+            <div><h2>Agenda organizada, equipe tranquila.</h2><p class="muted">Consulte, filtre e atualize os atendimentos ficticios.</p></div>
+            <div class="search-field"><span aria-hidden="true">⌕</span><input id="appointmentSearch" type="search" placeholder="Buscar cliente ou servico"></div>
+          </div>
+          <div id="appointmentFilters" class="filter-row" aria-label="Filtrar por status">
+            <button class="filter-chip is-active" type="button" data-status="all">Todos</button>
+            <button class="filter-chip" type="button" data-status="confirmed">Confirmados</button>
+            <button class="filter-chip" type="button" data-status="pending">Pendentes</button>
+            <button class="filter-chip" type="button" data-status="completed">Concluidos</button>
+            <button class="filter-chip" type="button" data-status="cancelled">Cancelados</button>
+          </div>
+          <div class="surface table-surface">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Data e hora</th><th>Cliente</th><th>Servico</th><th>Profissional</th><th>Status</th><th><span class="sr-only">Acoes</span></th></tr></thead>
+                <tbody id="appointmentsTable"></tbody>
+              </table>
+            </div>
+            <div id="appointmentsEmpty" class="empty-state" hidden><strong>Nenhum horario encontrado.</strong><span>Ajuste os filtros ou cadastre um novo agendamento.</span></div>
+          </div>
+        </section>
+
+        <section id="clientsView" class="view-panel" data-panel="clients" hidden>
+          <div class="section-intro">
+            <div><h2>Clientes no centro da experiencia.</h2><p class="muted">Uma base inteiramente ficticia para demonstrar o fluxo de gestao.</p></div>
+            <div class="search-field"><span aria-hidden="true">⌕</span><input id="clientSearch" type="search" placeholder="Buscar cliente"></div>
+          </div>
+          <div id="clientsGrid" class="card-grid"></div>
+          <div id="clientsEmpty" class="empty-state surface" hidden><strong>Nenhum cliente encontrado.</strong><span>Tente buscar por outro nome.</span></div>
+        </section>
+
+        <section id="servicesView" class="view-panel" data-panel="services" hidden>
+          <div class="section-intro">
+            <div><h2>Um catalogo simples de manter.</h2><p class="muted">Precos e duracoes existem apenas para a simulacao local.</p></div>
+            <div class="catalog-summary"><strong id="activeServicesCount">0</strong><span>servicos ativos</span></div>
+          </div>
+          <div id="servicesGrid" class="service-grid"></div>
+        </section>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Navegacao mobile">
+      <button class="is-active" type="button" data-view="dashboard"><span>⌂</span>Inicio</button>
+      <button type="button" data-view="appointments"><span>□</span>Agenda</button>
+      <button type="button" data-view="clients"><span>○</span>Clientes</button>
+      <button type="button" data-view="services"><span>✦</span>Servicos</button>
+    </nav>
+  </div>
+
+  <dialog id="entityDialog" class="dialog">
+    <form method="dialog" class="dialog__close-form"><button class="icon-button" aria-label="Fechar">×</button></form>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

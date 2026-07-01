@@ -1,0 +1,14 @@
+{
+  "name": "barber-cloud-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Versao publica e demonstrativa do Barber Cloud para portfolio.",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "check": "node --check server.mjs && node --check assets/js/mock-data.js && node --check assets/js/store.js && node --check assets/js/app.js && node scripts/security-check.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

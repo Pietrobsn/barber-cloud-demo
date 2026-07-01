@@ -8,7 +8,7 @@ Sistema demonstrativo de gestão para barbearias, criado para apresentar organiz
 
 ## Sobre a demo
 
-A aplicação simula a rotina de uma barbearia em um frontend totalmente local. Todos os registros são fictícios, ficam armazenados apenas no navegador e podem ser restaurados ao estado inicial a qualquer momento.
+A aplicação simula a rotina de uma barbearia em um frontend totalmente local. Todos os registros são fictícios, ficam armazenados em `localStorage` no navegador e podem ser restaurados ao estado inicial a qualquer momento.
 
 Esta versão não utiliza banco de dados, serviços externos ou infraestrutura da aplicação comercial.
 
@@ -21,6 +21,14 @@ Esta versão não utiliza banco de dados, serviços externos ou infraestrutura d
 - Criação, busca, filtragem e atualização de agendamentos.
 - Persistência local com opção de restaurar os dados da demo.
 - Layout responsivo para desktop e dispositivos móveis.
+
+## Telas da demonstração
+
+![Login da demo](docs/images/barber-cloud-login.png)
+
+![Dashboard da demo](docs/images/barber-cloud-dashboard.png)
+
+![Versão mobile](docs/images/barber-cloud-mobile.png)
 
 ## Tecnologias utilizadas
 
@@ -35,12 +43,13 @@ Esta versão não utiliza banco de dados, serviços externos ou infraestrutura d
 Requisitos: [Node.js 18 ou superior](https://nodejs.org/).
 
 ```bash
+npm install
 npm run dev
 ```
 
 Depois, acesse `http://127.0.0.1:4173` no navegador.
 
-O projeto não possui dependências de terceiros; portanto, não é necessário executar `npm install`.
+O projeto não possui dependências externas de execução; o `npm install` prepara os metadados locais e mantém o fluxo familiar para quem estiver avaliando o repositório.
 
 Para validar a sintaxe e executar a verificação local de segurança:
 
@@ -67,6 +76,7 @@ Essas credenciais existem somente no frontend demonstrativo e não concedem aces
 |       |-- mock-data.js     # Dados inteiramente fictícios
 |       `-- store.js         # Estado e persistência local
 |-- docs/
+|   |-- images/             # Capturas relativas usadas neste README
 |   `-- 2026-07-01-demo-publica-design.md
 |-- scripts/
 |   `-- security-check.mjs   # Auditoria local de padrões sensíveis
@@ -79,7 +89,7 @@ Essas credenciais existem somente no frontend demonstrativo e não concedem aces
 
 - Nenhum dado exibido representa pessoas ou empresas reais.
 - Não há conexão com ambiente de produção.
-- Não há arquivo `.env`, chave de API ou URL privada.
+- Não há arquivo `.env`, credencial de produção, chave de API ou URL privada.
 - Os dados podem ser apagados pelo proprio navegador ou pelo botao **Restaurar demo**.
 - A autenticação é apenas uma simulação de interface, inadequada para uso real.
 

@@ -1,6 +1,9 @@
 .env
 .env.*
 !.env.example
+work/
+original/
+*-original-*
 node_modules/
 dist/
 build/
